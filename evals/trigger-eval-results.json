@@ -1,0 +1,242 @@
+{
+  "accuracy": 0.9696969696969697,
+  "precision": 1.0,
+  "recall": 0.9375,
+  "tp": 15,
+  "fp": 0,
+  "tn": 17,
+  "fn": 1,
+  "rows": [
+    {
+      "query": "I've got a 40-page ML paper from arxiv saved at ~/Research/attention-residuals.pdf \u2014 I need it as clean markdown with the equations and tables preserved so I can drop the whole thing into an LLM for analysis",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "fired": true,
+      "correct": true
+    },
+    {
+      "query": "can you pull the text out of this scanned contract for me? it's photo-quality so the text isn't selectable, file is scanned_lease_2024.pdf in my downloads",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "fired": true,
+      "correct": true
+    },
+    {
+      "query": "i have like 30 arxiv pdfs sitting in ~/papers/ and i want every one of them turned into markdown for my obsidian vault, can you batch the whole folder",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "fired": true,
+      "correct": true
+    },
+    {
+      "query": "marker_single keeps giving me totally garbled output on a scanned invoice \u2014 the table columns come out all jumbled. how do i fix this",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "fired": true,
+      "correct": true
+    },
+    {
+      "query": "parse this invoice pdf into structured json \u2014 i need the line items, quantities and totals as actual fields, not one blob of text. it's at ~/Desktop/acme_invoice.pdf",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "fired": false,
+      "correct": false
+    },
+    {
+      "query": "turn this .docx whitepaper into markdown split into reasonable-sized chunks for my RAG pipeline",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "fired": true,
+      "correct": true
+    },
+    {
+      "query": "I downloaded an O'Reilly textbook as a PDF (it's ~600 pages) and want to read it as markdown in my notes app \u2014 can you convert it",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "fired": true,
+      "correct": true
+    },
+    {
+      "query": "extract all the text and tables from this annual financial report pdf \u2014 the tables have merged cells so i really need them to come out accurately, accuracy matters more than speed here",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "fired": true,
+      "correct": true
+    },
+    {
+      "query": "got a conference talk exported as a pdf slide deck, want the speaker content as plain markdown so i can repurpose it into a blog post",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "fired": true,
+      "correct": true
+    },
+    {
+      "query": "how do i convert a pdf to markdown entirely locally, without uploading it to any cloud api? it's a medical record so privacy is the whole point",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "fired": true,
+      "correct": true
+    },
+    {
+      "query": "can you summarize this PDF for me? it's a 12-page consulting report, i just want the 5 key takeaways in bullet points",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "fired": false,
+      "correct": true
+    },
+    {
+      "query": "convert this Word document to a PDF please \u2014 i need to email it to a client as a pdf attachment",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "fired": false,
+      "correct": true
+    },
+    {
+      "query": "merge these three PDFs into one file and make sure the cover page ends up first",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "fired": false,
+      "correct": true
+    },
+    {
+      "query": "i need to fill out this PDF tax form, can you enter my name, address and SSN into the right fields and save it",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "fired": false,
+      "correct": true
+    },
+    {
+      "query": "extract the data from this excel spreadsheet into a csv \u2014 the sheet is Q4_sales.xlsx and i only need columns A through F",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "fired": false,
+      "correct": true
+    },
+    {
+      "query": "write me a markdown README that documents all the REST endpoints in my express api",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "fired": false,
+      "correct": true
+    },
+    {
+      "query": "compress this 80mb pdf so it's small enough to attach to an email under 25mb",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "fired": false,
+      "correct": true
+    },
+    {
+      "query": "what does this PDF say on page 4 about the refund window? just read it and tell me the number of days",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "fired": false,
+      "correct": true
+    },
+    {
+      "query": "convert my markdown blog posts into nicely formatted PDFs so i can print them as a little zine",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "fired": false,
+      "correct": true
+    },
+    {
+      "query": "I have a bunch of research papers and Cursor keeps choking on the PDFs. What's the best way to make them easier for an LLM to read?",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "fired": true,
+      "correct": true
+    },
+    {
+      "query": "This contract is just images. I need the actual text.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "fired": true,
+      "correct": true
+    },
+    {
+      "query": "I need these SEC filings in a format I can search and version control.",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "fired": true,
+      "correct": true
+    },
+    {
+      "query": "What's the best local tool for turning PDFs into something Claude can work with?",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "fired": true,
+      "correct": true
+    },
+    {
+      "query": "I need to process about 100 PDFs before feeding them into my vector database.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "fired": true,
+      "correct": true
+    },
+    {
+      "query": "Read this PDF and tell me the key findings.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "fired": false,
+      "correct": true
+    },
+    {
+      "query": "Can you explain this research paper?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "fired": false,
+      "correct": true
+    },
+    {
+      "query": "What does section 4.2 of this contract mean?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "fired": false,
+      "correct": true
+    },
+    {
+      "query": "Compare these two PDFs and tell me the differences.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "fired": false,
+      "correct": true
+    },
+    {
+      "query": "Is this annual report bullish or bearish?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "fired": false,
+      "correct": true
+    },
+    {
+      "query": "Create a markdown README from my codebase.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "fired": false,
+      "correct": true
+    },
+    {
+      "query": "Convert this JSON into markdown.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "fired": false,
+      "correct": true
+    },
+    {
+      "query": "Write a markdown summary of this meeting.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "fired": false,
+      "correct": true
+    },
+    {
+      "query": "Turn this PDF into markdown.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "fired": true,
+      "correct": true
+    }
+  ]
+}
