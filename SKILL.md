@@ -1,6 +1,6 @@
 ---
 name: marker-pdf
-description: Convert PDFs (and images, docx, pptx) to clean Markdown, JSON, HTML, or chunks using the marker CLI, with OCR for scanned pages. Use when the user wants to convert, extract, or parse a PDF or document into markdown/text, mentions marker or marker_single, needs document text to feed an LLM, or asks to turn a PDF into notes or structured data.
+description: Convert PDFs (and images, docx, pptx) to clean Markdown, JSON, HTML, or chunks using the marker CLI, with OCR for scanned pages. Use when the user wants a document converted into markdown/JSON/HTML/chunks, needs text OCR-extracted from a scanned or image-based document, wants to batch-convert a folder of documents, mentions marker or marker_single, or asks to turn a PDF/paper/report into notes or structured data for downstream use. Not for simply reading or summarizing a PDF (Claude reads those directly), nor for PDF manipulation like merging, compressing, or form-filling.
 ---
 
 # marker-pdf
