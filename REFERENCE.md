@@ -30,6 +30,10 @@ Detailed flags, LLM-mode provider setup, and troubleshooting. The [SKILL.md](SKI
 
 `--use_llm` runs a second, model-assisted pass that improves merged-cell tables, equations, inline math, forms, and handwriting. It costs latency and (for hosted providers) API spend. Default provider is **Google Gemini**.
 
+> **Always set `--gemini_model_name` — don't rely on the default.** marker's built-in default is `gemini-2.0-flash`, which Google has **retired**: a `--use_llm` run against it fails every LLM pass with `404 ... "This model models/gemini-2.0-flash is no longer available"`, marker logs `LLM did not return a valid response`, and you get a *non-LLM* result with no hard error (exit 0). Pass a current model, e.g. `--gemini_model_name gemini-2.5-flash`. List models your key can call with `curl "https://generativelanguage.googleapis.com/v1beta/models?key=$GEMINI_API_KEY"`.
+>
+> **Gemini needs paid-tier billing.** Some projects/regions report free-tier `limit: 0` and return `429 RESOURCE_EXHAUSTED` (`...free_tier_requests`). If you see `free_tier` in the error, the key's Google Cloud project has no usable quota — enable billing **on the same project the key belongs to** (an AI Studio key is bound to one project).
+
 Pick a provider with `--llm_service <import path>` and pass its key:
 
 | Provider | `--llm_service` | Key / config flags |
@@ -42,8 +46,11 @@ Pick a provider with `--llm_service <import path>` and pass its key:
 | Azure OpenAI | `marker.services.azure_openai.AzureOpenAIService` | Azure endpoint config |
 
 ```bash
-# Gemini (default service) — just add the key
-marker_single doc.pdf --use_llm --gemini_api_key "$GEMINI_API_KEY" --output_dir ./out
+# Gemini (default service) — set a CURRENT model; the built-in default is retired
+marker_single doc.pdf --use_llm \
+  --gemini_api_key "$GEMINI_API_KEY" \
+  --gemini_model_name gemini-2.5-flash \
+  --output_dir ./out
 
 # Claude
 marker_single doc.pdf --use_llm \
@@ -80,6 +87,7 @@ OCR is on by default. Tuning flags (rarely needed): `--ocr_task_name` (surya OCR
 | `TypeError: unsupported operand type(s) for \|` on import | Running on Python ≤3.9. Marker needs 3.10+. `pip uninstall -y marker-pdf` then reinstall with the uv command above. |
 | Garbled / empty text from a scan | Don't use `--disable_ocr`. Leave OCR on (default). |
 | Tables/equations mangled | Add `--use_llm` (see above). |
+| `--use_llm` ran but output looks unchanged; log says `LLM did not return a valid response` | The LLM pass silently failed (exit stays 0). Check the log: `404 ...no longer available` → default Gemini model is retired, set `--gemini_model_name gemini-2.5-flash`. `429 ...free_tier` → enable paid billing on the key's project. |
 | Out-of-memory on a huge PDF | Add `--disable_multiprocessing`, and/or convert in `--page_range` batches. |
 | Verify before a long job | Always run `--page_range 0-1` first and inspect the output. |
 
