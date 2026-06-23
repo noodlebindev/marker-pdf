@@ -70,6 +70,8 @@ Related LLM toggles: `--redo_inline_math` (re-process inline math blocks), and p
 
 OCR is on by default. Tuning flags (rarely needed): `--ocr_task_name` (surya OCR mode), `--ocr_space_threshold`, `--ocr_newline_threshold`, `--ocr_alphanum_threshold` adjust when a line is re-OCR'd. For clean digital PDFs, prefer `--disable_ocr` over tuning.
 
+**Handwriting:** base OCR (surya) is trained mainly on *printed* text and transcribes handwriting poorly — expect dropped lines, wrong words, and misformatting (e.g. a note forced into a table). Always add `--use_llm --gemini_model_name gemini-2.5-flash` (or another vision provider) for handwritten scans; the LLM handwriting pass is a night-and-day improvement on real notes. Expect it to be slow: a single handwritten page can take ~8-10 min on Apple Silicon (MPS/CPU).
+
 ## Other commands
 
 - **`marker_gui`** — launches a Streamlit web UI. Best entry point for non-CLI users: upload a file, pick options, click convert.
@@ -85,7 +87,8 @@ OCR is on by default. Tuning flags (rarely needed): `--ocr_task_name` (surya OCR
 | Two runs both crawl | They share one GPU + the model download. Run sequentially. |
 | `command not found: marker_single` | Not installed, or `~/.local/bin` not on PATH. Reinstall via `uv tool install --python 3.12 marker-pdf`. |
 | `TypeError: unsupported operand type(s) for \|` on import | Running on Python ≤3.9. Marker needs 3.10+. `pip uninstall -y marker-pdf` then reinstall with the uv command above. |
-| Garbled / empty text from a scan | Don't use `--disable_ocr`. Leave OCR on (default). |
+| Garbled / empty text from a scan | Don't use `--disable_ocr`. Leave OCR on (default). For handwriting, also add `--use_llm` (see OCR controls). |
+| Output ends in a runaway repeated phrase (`the state of the state of…`) | OCR repetition-hallucination on a blank/noisy region (common on scans with large empty areas). `--use_llm` does **not** strip it — it only fixes detected content blocks. Crop the scan to the content area before converting, or delete the junk block from the output. |
 | Tables/equations mangled | Add `--use_llm` (see above). |
 | `--use_llm` ran but output looks unchanged; log says `LLM did not return a valid response` | The LLM pass silently failed (exit stays 0). Check the log: `404 ...no longer available` → default Gemini model is retired, set `--gemini_model_name gemini-2.5-flash`. `429 ...free_tier` → enable paid billing on the key's project. |
 | Out-of-memory on a huge PDF | Add `--disable_multiprocessing`, and/or convert in `--page_range` batches. |
